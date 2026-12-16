@@ -130,12 +130,15 @@ ldd procinfo_static
 ## Knowledge check
 
 **1. What is the difference between a C header file and a shared library?**
+
 A header file (`.h`, in `/usr/include/`) contains only declarations: function prototypes, macros, types and structures. The compiler uses it at compile time to know what functions exist and how to call them, but it holds no executable code. A shared library (`.so`, in `/lib/` or `/usr/lib/`) holds the compiled machine code of those functions and is loaded into memory at run time by the dynamic linker.
 
 **2. What are static and dynamic linking?**
+
 In static linking (`gcc -static`) the linker copies the needed code from `.a` archives into the executable at compile time. The result is self-contained but large, and updating a library means recompiling. In dynamic linking the executable only records which `.so` files it needs (the `NEEDED` entries), and the dynamic linker loads them at run time. The result is small and the library code is shared in RAM, but the program fails to start if a required `.so` is missing.
 
 **3. What is the ELF header, and which commands check it?**
+
 The ELF header is the structure at the start of every ELF file. It holds the magic bytes `7f 45 4c 46` (".ELF"), the class (32 or 64-bit), byte order, file type (EXEC or DYN), target machine (CPU architecture), entry point address and the location of the program headers. Commands:
 
 ```bash
