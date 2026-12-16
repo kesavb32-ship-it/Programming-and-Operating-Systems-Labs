@@ -148,4 +148,4 @@ readelf -d procinfo_dynamic    # dynamic section (NEEDED libraries)
 file procinfo_dynamic          # one-line summary
 ```
 
-**5. Documentation pushed to GitHub:** this folder.
+
